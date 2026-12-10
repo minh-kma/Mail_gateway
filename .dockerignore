@@ -1,0 +1,9 @@
+# Build context của ai-service và ai-milter là thư mục gốc; bỏ dữ liệu nặng khỏi context
+data/
+ket-qua/
+so-do/
+mail-mau/
+ai-service/model/
+**/__pycache__/
+.venv/
+*.md

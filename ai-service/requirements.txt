@@ -1,0 +1,9 @@
+# Ghim phiên bản để huấn luyện lại cho cùng kết quả và để model.joblib nạp được
+fastapi==0.166.0
+uvicorn==0.56.0
+scikit-learn==1.9.1
+scipy==1.17.1
+numpy==2.4.6
+pandas==3.1.2
+joblib==1.6.0
+rapidfuzz==3.14.7

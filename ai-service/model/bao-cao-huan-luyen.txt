@@ -1,0 +1,40 @@
+KẾT QUẢ HUẤN LUYỆN MÔ HÌNH RANDOM FOREST
+Phiên bản: {'python': '3.11.18', 'scikit-learn': '1.9.1', 'numpy': '2.4.6', 'pandas': '3.1.2'}
+
+Dữ liệu gốc: 235795 URL (134850 hợp lệ, 100945 phishing)
+URL không hợp lệ bị loại: 0
+URL mang cả hai nhãn bị loại: 1
+URL trùng bị loại: 1106
+Còn lại sau làm sạch: 234687 (134849 hợp lệ, 99838 phishing)
+Sau cân bằng: 199676 URL, mỗi lớp 99838
+Chia tập: huấn luyện 139773, kiểm định 29951, kiểm tra 29952
+
+Ngưỡng chọn trên tập kiểm định: T1 = 0.0601, T2 = 0.5900  (giá trị đầy đủ trong thresholds.json)
+  T1: ngưỡng nhỏ nhất có precision >= 0.98; T2: ngưỡng nhỏ nhất có precision >= 0.999
+
+Trên tập kiểm tra:
+  Tại T2: precision = 0.9991, recall = 0.9929, FPR = 0.0009  (TP=14870, FP=13, FN=106, TN=14963)
+  Tại T1: precision = 0.9774, recall = 0.9943, FPR = 0.023  (TP=14891, FP=344, FN=85, TN=14632)
+  PCN5 (precision tại T2 >= 0,98): ĐẠT
+  PCN6 (recall tại T1 >= 0,95): ĐẠT
+  Phân bố quyết định: {'legit': {'allow': 14632, 'quarantine': 331, 'block': 13}, 'phishing': {'allow': 85, 'quarantine': 21, 'block': 14870}}
+
+Độ quan trọng của đặc trưng:
+  F15_https: 0.4356
+  F16_www: 0.2545
+  F12_url_length: 0.0786
+  F13_path_length: 0.0484
+  F2_num_dots: 0.0449
+  F4_digit_ratio: 0.0396
+  F1_host_length: 0.0301
+  F8_suspicious_tld: 0.025
+  F5_entropy: 0.0188
+  F11_brand_distance: 0.0139
+  F3_num_hyphens: 0.008
+  F14_special_chars: 0.0013
+  F10_keyword_count: 0.001
+  F9_shortener: 0.0003
+  F6_is_ip: 0.0
+  F7_has_at: 0.0
+
+Thời gian chạy: 16.6 giây

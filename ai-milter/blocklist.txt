@@ -1,0 +1,8 @@
+# Danh sách chặn cố định của luật dự phòng (mỗi dòng một tên miền).
+# Khớp cả tên miền con: "vidu.top" khớp "a.vidu.top".
+# Danh sách này do nhóm tự lập cho môi trường thực nghiệm, gồm các tên miền
+# dùng trong thư mẫu. Khi triển khai thật, thay bằng danh sách từ nguồn công khai
+# và ghi nguồn vào báo cáo.
+xacminh-taikhoan.online
+congty-lab.com
+paypa1-secure-login.top

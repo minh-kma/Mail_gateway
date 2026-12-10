@@ -1,0 +1,39 @@
+# Postfix trên Mail Gateway - cổng mail cho tên miền congty.lab
+compatibility_level = 3.6
+
+# Định danh
+myhostname = mail.congty.lab
+mydomain = congty.lab
+myorigin = $mydomain
+smtpd_banner = $myhostname ESMTP
+biff = no
+append_dot_mydomain = no
+alias_maps =
+alias_database =
+
+# Mạng: nghe trên mọi địa chỉ của container, chỉ IPv4
+inet_interfaces = all
+inet_protocols = ipv4
+
+# CN1: chỉ nhận thư cho congty.lab, chỉ localhost được chuyển tiếp (chống open relay, ĐD3)
+mydestination = localhost
+mynetworks = 127.0.0.0/8
+relay_domains =
+smtpd_relay_restrictions = permit_mynetworks, reject_unauth_destination
+smtpd_recipient_restrictions = permit_mynetworks, reject_unauth_destination
+
+# CN6: hộp thư hợp lệ của congty.lab, chuyển thư sang Mail Store bằng LMTP
+virtual_mailbox_domains = congty.lab
+virtual_mailbox_maps = hash:/etc/postfix/vmailbox
+virtual_transport = lmtp:inet:192.168.20.10:24
+
+# CN2, CN5: hai milter, gọi theo thứ tự OpenDMARC trước, AI Milter sau
+smtpd_milters = inet:127.0.0.1:8893, inet:172.16.10.11:9900
+non_smtpd_milters =
+milter_protocol = 6
+# PCN4: milter lỗi hoặc không trả lời thì vẫn nhận thư
+milter_default_action = accept
+milter_connect_timeout = 5s
+milter_command_timeout = 10s
+# Phải lớn hơn 2 s (thời gian AI Milter chờ AI Service) để AI Milter kịp dùng luật dự phòng
+milter_content_timeout = 10s

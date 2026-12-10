@@ -1,0 +1,117 @@
+{
+  "seed": 42,
+  "versions": {
+    "python": "3.11.18",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2"
+  },
+  "raw": {
+    "total": 235795,
+    "legit": 134850,
+    "phishing": 100945
+  },
+  "cleaning": {
+    "invalid_url": 0,
+    "conflicting_label_urls": 1,
+    "duplicates_removed": 1106,
+    "after_cleaning": 234687,
+    "legit": 134849,
+    "phishing": 99838
+  },
+  "balanced": {
+    "total": 199676,
+    "per_class": 99838
+  },
+  "split": {
+    "train": 139773,
+    "validation": 29951,
+    "test": 29952
+  },
+  "model": {
+    "type": "RandomForestClassifier",
+    "n_estimators": 100,
+    "max_features": "sqrt"
+  },
+  "feature_importance": {
+    "F15_https": 0.4356,
+    "F16_www": 0.2545,
+    "F12_url_length": 0.0786,
+    "F13_path_length": 0.0484,
+    "F2_num_dots": 0.0449,
+    "F4_digit_ratio": 0.0396,
+    "F1_host_length": 0.0301,
+    "F8_suspicious_tld": 0.025,
+    "F5_entropy": 0.0188,
+    "F11_brand_distance": 0.0139,
+    "F3_num_hyphens": 0.008,
+    "F14_special_chars": 0.0013,
+    "F10_keyword_count": 0.001,
+    "F9_shortener": 0.0003,
+    "F6_is_ip": 0.0,
+    "F7_has_at": 0.0
+  },
+  "thresholds": {
+    "t1": 0.060091968821599326,
+    "t2": 0.59
+  },
+  "validation": {
+    "at_t1": {
+      "threshold": 0.0601,
+      "precision": 0.9804,
+      "recall": 0.995,
+      "fpr": 0.0199,
+      "tp": 14900,
+      "fp": 298,
+      "fn": 75,
+      "tn": 14678
+    },
+    "at_t2": {
+      "threshold": 0.59,
+      "precision": 0.9991,
+      "recall": 0.9935,
+      "fpr": 0.0009,
+      "tp": 14877,
+      "fp": 14,
+      "fn": 98,
+      "tn": 14962
+    }
+  },
+  "test": {
+    "at_t1": {
+      "threshold": 0.0601,
+      "precision": 0.9774,
+      "recall": 0.9943,
+      "fpr": 0.023,
+      "tp": 14891,
+      "fp": 344,
+      "fn": 85,
+      "tn": 14632
+    },
+    "at_t2": {
+      "threshold": 0.59,
+      "precision": 0.9991,
+      "recall": 0.9929,
+      "fpr": 0.0009,
+      "tp": 14870,
+      "fp": 13,
+      "fn": 106,
+      "tn": 14963
+    },
+    "PCN5_precision_at_T2>=0.98": true,
+    "PCN6_recall_at_T1>=0.95": true,
+    "bands": {
+      "legit": {
+        "allow": 14632,
+        "quarantine": 331,
+        "block": 13
+      },
+      "phishing": {
+        "allow": 85,
+        "quarantine": 21,
+        "block": 14870
+      }
+    }
+  },
+  "train_seconds": 16.6
+}

@@ -1,0 +1,10 @@
+# sshd trên Mail Gateway: chỉ nghe ở địa chỉ thuộc mạng Internal (CN8, PCN1)
+ListenAddress 192.168.20.2
+Port 22
+PermitRootLogin no
+AllowUsers admin
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+UsePAM no
+PrintMotd no
+Subsystem sftp /usr/lib/openssh/sftp-server

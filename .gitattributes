@@ -1,0 +1,5 @@
+# Giữ kiểu xuống dòng LF cho tệp văn bản (dnsmasq, shell script đọc sai khi có CRLF)
+* text=auto eol=lf
+*.csv -text
+*.joblib binary
+*.png binary

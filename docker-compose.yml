@@ -1,0 +1,149 @@
+# Môi trường thực nghiệm cổng mail congty.lab + AI phát hiện phishing
+# 8 container, 3 mạng (Bảng 2.4). Ngoài ra ai-train chỉ chạy khi huấn luyện.
+name: congmail
+
+networks:
+  net_external:             # mô phỏng Internet
+    ipam:
+      config:
+        - subnet: 203.0.113.0/24
+  net_dmz:
+    internal: true          # không có đường ra ngoài
+    ipam:
+      config:
+        - subnet: 172.16.10.0/24
+  net_internal:
+    internal: true
+    ipam:
+      config:
+        - subnet: 192.168.20.0/24
+
+volumes:
+  milter-logs:              # chứa decisions.jsonl: ai-milter ghi, gateway chỉ đọc
+
+services:
+  # ---------- Vùng External: Internet giả lập ----------
+  dns:
+    build: ./dns
+    image: congmail-dns
+    container_name: dns
+    networks:
+      net_external:
+        ipv4_address: 203.0.113.53
+
+  sender-legit:
+    build: ./sender
+    image: congmail-sender
+    container_name: sender-legit
+    hostname: mail.doitac.lab
+    init: true                      # để lệnh dừng container có hiệu lực ngay (sleep infinity bỏ qua SIGTERM)
+    dns: [203.0.113.53]
+    volumes:
+      - ./mail-mau:/mail-mau:ro
+    networks:
+      net_external:
+        ipv4_address: 203.0.113.20
+
+  attacker:
+    image: congmail-sender          # dùng lại image đã build ở sender-legit
+    container_name: attacker
+    hostname: attacker
+    init: true
+    dns: [203.0.113.53]
+    depends_on: [sender-legit]
+    volumes:
+      - ./mail-mau:/mail-mau:ro
+    networks:
+      net_external:
+        ipv4_address: 203.0.113.66
+
+  # ---------- Mail Gateway: nối cả ba mạng ----------
+  gateway:
+    build: ./gateway
+    image: congmail-gateway
+    container_name: gateway
+    hostname: mail.congty.lab
+    dns: [203.0.113.53]
+    environment:
+      ADMIN_PASSWORD: admin123      # mật khẩu SSH của tài khoản admin (chỉ dùng trong lab)
+    volumes:
+      - milter-logs:/var/log/ai-milter:ro
+    depends_on: [dns, mailstore, ai-milter]
+    networks:
+      net_external:
+        ipv4_address: 203.0.113.10
+      net_dmz:
+        ipv4_address: 172.16.10.10
+      net_internal:
+        ipv4_address: 192.168.20.2
+
+  # ---------- Vùng DMZ: lớp AI ----------
+  ai-milter:
+    build:
+      context: .
+      dockerfile: ai-milter/Dockerfile
+    image: congmail-ai-milter
+    container_name: ai-milter
+    environment:
+      AI_SERVICE_URL: http://172.16.10.12:8000/predict
+      AI_TIMEOUT: "2"               # giây; quá hạn thì dùng luật dự phòng
+    volumes:
+      - milter-logs:/var/log/ai-milter
+    depends_on:
+      ai-service:
+        condition: service_healthy  # chỉ chạy khi AI Service đã nạp xong mô hình
+    networks:
+      net_dmz:
+        ipv4_address: 172.16.10.11
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: ai-service/Dockerfile
+    image: congmail-ai-service
+    container_name: ai-service
+    volumes:
+      - ./ai-service/model:/model:ro
+    healthcheck:                    # healthy khi GET /health trả lời
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    networks:
+      net_dmz:
+        ipv4_address: 172.16.10.12
+
+  # Huấn luyện mô hình: docker compose run --rm ai-train
+  # Dùng chung image với ai-service; không nối mạng nào.
+  ai-train:
+    build:
+      context: .
+      dockerfile: ai-service/Dockerfile
+    image: congmail-ai-service
+    profiles: [train]
+    command: ["python", "train.py"]
+    network_mode: none
+    volumes:
+      - ./data:/data:ro
+      - ./ai-service/model:/model
+
+  # ---------- Vùng Internal ----------
+  mailstore:
+    build: ./mailstore
+    image: congmail-mailstore
+    container_name: mailstore
+    hostname: mailstore
+    networks:
+      net_internal:
+        ipv4_address: 192.168.20.10
+
+  client:
+    build: ./client
+    image: congmail-client
+    container_name: client
+    hostname: client
+    init: true
+    networks:
+      net_internal:
+        ipv4_address: 192.168.20.100
