@@ -8,6 +8,8 @@ Thư mục này chứa mã nguồn, cấu hình và dữ liệu để dựng l�
 gate_mail/
 ├── README.md                  Mô tả dự án, mã nguồn, cách chạy
 ├── HDTH.md                    Hướng dẫn thực hành từng bước, kịch bản KB01 đến KB06
+├── HDTH-docker-desktop.md     Chạy demo KB01 đến KB06 bằng tab Exec của Docker Desktop
+├── LENH-DEMO.md               Bản rút gọn: bảng công cụ và lệnh demo theo từng kịch bản
 ├── review_code.md             Giải thích từng tệp, liên kết giữa các tệp, luồng dữ liệu
 ├── docker-compose.yml         3 mạng, 1 volume, 8 container và bộ huấn luyện ai-train
 ├── .dockerignore              Bỏ data/, ket-qua/, mail-mau/ khỏi build context
@@ -229,7 +231,7 @@ docker compose up -d
 docker compose ps
 ```
 
-Lệnh thứ hai huấn luyện mô hình, mất khoảng 30 giây đến vài phút tùy máy. Muốn huấn luyện bằng Python trên máy thật thay cho container ai-train, xem HDTH.md mục 3.1. Sau khi 8 container chạy, làm theo [HDTH.md](HDTH.md) mục 5 trở đi để chạy kịch bản. Tắt hệ thống bằng `docker compose down`; thêm `-v` để xóa luôn nhật ký của AI Milter.
+Lệnh thứ hai huấn luyện mô hình, mất khoảng 30 giây đến vài phút tùy máy. Muốn huấn luyện bằng Python trên máy thật thay cho container ai-train, xem HDTH.md mục 3.1. Sau khi 8 container chạy, làm theo [HDTH.md](HDTH.md) mục 5 trở đi để chạy kịch bản. Muốn trình bày bằng giao diện Docker Desktop thay cho PowerShell, dùng [HDTH-docker-desktop.md](HDTH-docker-desktop.md). Tắt hệ thống bằng `docker compose down`; thêm `-v` để xóa luôn nhật ký của AI Milter.
 
 ## 5. Đối chiếu với báo cáo
 

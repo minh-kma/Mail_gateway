@@ -41,6 +41,8 @@ Hình 2.2 cho thấy vị trí 8 container trong ba vùng mạng.
 | .gitattributes | Giữ kiểu xuống dòng LF cho tệp văn bản, vì dnsmasq và shell script đọc sai khi có ký tự CR |
 | README.md | Mô tả dự án, bảng tham số, giá trị điền vào chỗ trống của báo cáo |
 | HDTH.md | Hướng dẫn chạy từng bước, kịch bản KB01 đến KB06 và demo thư hợp lệ |
+| HDTH-docker-desktop.md | Cùng các kịch bản của HDTH.md, chạy bằng tab Exec, Logs, Files, Inspect của Docker Desktop; mỗi lệnh ghi rõ container phải mở |
+| LENH-DEMO.md | Bản rút gọn của HDTH-docker-desktop.md: bảng công cụ, rồi lệnh và nút bấm theo từng kịch bản, mỗi lệnh một dòng giải thích |
 | review_code.md | Tài liệu này |
 
 ### 2.2. data/
